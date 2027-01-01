@@ -1,6 +1,6 @@
 # Contributing
 
-You don't need to know how to code. Everything on the page comes from the text files in `content/`, and you can edit them on GitHub with the pencil button.
+Everything on the page comes from the text files in `content/`:
 
 ## What an area looks like
 
