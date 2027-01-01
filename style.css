@@ -1,13 +1,18 @@
-/* Colours. The second value in each pair is for dark mode. */
+/* Colours */
 :root {
-  color-scheme: light dark;
-  --background: light-dark(#fff, #0e0e0e);
-  --text: light-dark(#0b0b0b, #f4f4f4);
-  --quiet: light-dark(#5c5c5c, #a8a8a8);
-  --line: light-dark(#d4d4d4, #383838);
-  --soft: light-dark(#f1f1f1, #1d1d1d);
-  --focus: light-dark(#d90029, #ff5a72);
-  --red: #d90029;
+  color-scheme: dark;
+  --background: #272728;
+  --control: #292929;
+  --soft: #2d2d2e;
+  --text: #dcdcdc;
+  --quiet: #949494;
+  --line: #555;
+  --faint-line: #383838;
+  --core: #444;
+  --red: #a6001f;
+  --focus: #ff5a72;
+  --link: #8db2e5;
+  --visited: #c76ed7;
 }
 
 /* Basics */
@@ -49,6 +54,9 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+
 [hidden] { display: none !important; }
 
 /* Full-width bands, with the content centred inside them */
@@ -73,8 +81,8 @@ header p { margin-top: 10px; max-width: 70ch; }
   top: 0;
   z-index: 3;
   background: var(--background);
-  border-top: 6px solid var(--text);
-  border-bottom: 1px solid var(--text);
+  border-top: 6px solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding-block: 10px;
 }
 
@@ -89,15 +97,14 @@ header p { margin-top: 10px; max-width: 70ch; }
   flex: none;
   min-height: 44px;
   padding: 8px 14px;
-  border: 2px solid var(--text);
+  border: 2px solid var(--line);
   font-weight: 700;
   white-space: nowrap;
 }
 
 #roles button[aria-pressed="true"] {
   background: var(--red);
-  border-color: var(--red);
-  color: #fff;
+  color: var(--text);
 }
 
 .search {
@@ -115,10 +122,12 @@ header p { margin-top: 10px; max-width: 70ch; }
   padding: 8px 12px;
   font: inherit;
   color: inherit;
-  background: var(--background);
-  border: 2px solid var(--text);
+  background: var(--control);
+  border: 2px solid var(--line);
   border-radius: 0;
 }
+
+#search::placeholder { color: var(--quiet); }
 
 #status { flex: 1 1 260px; font-size: 15px; }
 
@@ -134,17 +143,17 @@ header p { margin-top: 10px; max-width: 70ch; }
   max-width: 100%;
   min-height: 44px;
   padding: 8px 14px;
-  border: 2px solid var(--text);
+  border: 2px solid var(--line);
   font-weight: 700;
   cursor: pointer;
 }
 
 #guided summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-#guided-content { border: 2px solid var(--text); padding: 4px 20px 20px; margin-top: -2px; }
+#guided-content { border: 2px solid var(--line); padding: 4px 20px 20px; margin-top: -2px; }
 #guided h2 { font-size: 20px; line-height: 1.2; margin: 20px 0 8px; }
 #guided :is(ol, ul) { margin: 0; padding-left: 24px; }
 #guided li { padding-block: 2px; }
-#guided a { color: inherit; text-underline-offset: 3px; }
+#guided a { text-underline-offset: 3px; }
 
 #guided table { min-width: 720px; table-layout: fixed; }
 
@@ -156,14 +165,14 @@ header p { margin-top: 10px; max-width: 70ch; }
   vertical-align: top;
 }
 
-#guided tr:first-child th { font-weight: 800; border-bottom: 2px solid var(--text); }
+#guided tr:first-child th { font-weight: 800; border-bottom: 2px solid var(--line); }
 
 /* Sections and areas */
 #atlas { padding-bottom: 40px; }
 .section { padding-top: 30px; }
 
 .section > h2 {
-  border-bottom: 6px solid var(--text);
+  border-bottom: 6px solid var(--line);
   padding-bottom: 8px;
   margin-bottom: 18px;
 }
@@ -180,7 +189,7 @@ header p { margin-top: 10px; max-width: 70ch; }
   font-weight: 800;
   line-height: 1.2;
   padding: 5px 0;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--line);
   margin-bottom: 6px;
 }
 
@@ -189,14 +198,12 @@ header p { margin-top: 10px; max-width: 70ch; }
 /* How an area looks for the chosen role */
 .area.start h3 {
   background: var(--red);
-  border-color: var(--red);
-  color: #fff;
+  color: var(--text);
   padding-inline: 8px;
 }
 
 .area.core h3 {
-  background: var(--text);
-  color: var(--background);
+  background: var(--core);
   padding-inline: 8px;
 }
 
@@ -214,9 +221,9 @@ header p { margin-top: 10px; max-width: 70ch; }
 
 .topic.match { outline: 2px solid var(--focus); }
 
-.suggestion { margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--quiet); }
-.suggestion a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.suggestion a:hover { color: var(--text); text-decoration-color: currentColor; }
+.suggestion { margin-top: 3px; font-size: 14px; line-height: 1.4; }
+.suggestion a { text-decoration-color: var(--faint-line); text-underline-offset: 3px; }
+.suggestion a:hover { text-decoration-color: currentColor; }
 
 /* Table of areas by role */
 #by-role { padding-block: 40px 56px; background: var(--soft); }
@@ -224,8 +231,8 @@ header p { margin-top: 10px; max-width: 70ch; }
 .scroll { overflow-x: auto; position: relative; }
 
 table { border-collapse: collapse; width: 100%; min-width: 1120px; font-size: 15px; }
-th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: center; font-weight: 500; }
-thead th { font-weight: 800; border-bottom: 3px solid var(--text); }
+th, td { padding: 7px 6px; border-bottom: 1px solid var(--faint-line); text-align: center; font-weight: 500; }
+thead th { font-weight: 800; border-bottom: 3px solid var(--line); }
 
 th:first-child {
   position: sticky;
