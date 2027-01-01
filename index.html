@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software engineering atlas</title>
+  <meta name="description" content="A map of topics in software engineering, with a view for each role.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <header class="band">
+    <h1>Software engineering atlas</h1>
+    <p id="summary">Loading…</p>
+  </header>
+
+  <div id="toolbar" class="band">
+    <div id="roles" role="group" aria-label="Role"></div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search topics" aria-label="Search topics">
+      <span id="status" role="status"></span>
+    </div>
+  </div>
+
+  <!-- Shown once a role is chosen. app.js fills it in from the files in guided/ -->
+  <details id="guided" class="band" hidden>
+    <summary>Guided practice suggestions</summary>
+    <div id="guided-content"></div>
+  </details>
+
+  <!-- app.js fills this in from the files in content/ -->
+  <main id="atlas" class="band"></main>
+
+  <section id="by-role" class="band">
+    <h2>Areas by role</h2>
+    <div class="scroll" tabindex="0"><table id="table"></table></div>
+  </section>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

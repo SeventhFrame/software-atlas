@@ -1,0 +1,31 @@
+{
+  "roles": [
+    "Backend",
+    "Full-stack",
+    "Systems",
+    "Infrastructure",
+    "Data analyst",
+    "Data engineering",
+    "Machine learning",
+    "Computer vision",
+    "LLM systems",
+    "Security",
+    "Graphics",
+    "Embedded"
+  ],
+  "sections": [
+    "computing.md",
+    "systems.md",
+    "networks.md",
+    "data.md",
+    "backend.md",
+    "interfaces.md",
+    "architecture.md",
+    "infrastructure.md",
+    "security.md",
+    "practice.md",
+    "mathematics.md",
+    "artificial-intelligence.md",
+    "hardware-and-real-time.md"
+  ]
+}
