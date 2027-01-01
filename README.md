@@ -20,12 +20,6 @@ Contributions welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 There is nothing to install or build.
 
-## See it on your computer
+## Github page
 
-The page loads its content from separate files, so opening `index.html` directly won't work. From this folder, run:
-
-```
-python3 -m http.server
-```
-
-Then open http://localhost:8000.
+Hosted at https://seventhframe.github.io/software-atlas/
